@@ -48,6 +48,15 @@ const addMaterial = (material) => {
     return info.lastInsertRowid;
 };
 
+const getStudentsByClass = (className) => {
+    return db.prepare(`
+        SELECT s.id, s.roll_no, u.name 
+        FROM students s 
+        JOIN users u ON s.user_id = u.id 
+        WHERE s.class = ?
+    `).all(className);
+};
+
 const createStudent = (studentData) => {
     const { name, email, roll_no, className } = studentData;
     const defaultPassword = require('bcryptjs').hashSync('123456', 8);
