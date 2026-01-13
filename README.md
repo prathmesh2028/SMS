@@ -41,9 +41,16 @@ The backend runs on port `5000` and uses a local SQLite file (no external DB set
 ```bash
 cd server
 npm install
-# Seed the database with dummy data (Users, Students, Marks, Attendance)
+
+# Create Environment File
+# Windows (PowerShell)
+cp .env.example .env 
+# Mac/Linux
+# cp .env.example .env
+
+# Seed the database
 node src/utils/seed.js 
-# Start the backend server
+# Start the server
 node src/app.js
 ```
 *Leave this terminal running.*
